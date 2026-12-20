@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="Assembly differences per 100 joins before and after alternative germline matches are removed">
+<rect width="860" height="400" fill="#f8faf9"/>
+<g font-family="Arial, sans-serif" fill="#132c3e">
+<text x="32" y="42" font-size="26" font-weight="700">Apparent substitutions at complex joins</text>
+<text x="32" y="70" font-size="17" font-weight="400">Distinct assembly differences per 100 inferred joins in Oxytricha</text>
+<text x="32" y="112" font-size="18" font-weight="700">All candidate sites</text>
+<text x="32" y="146" font-size="16" font-weight="400">Reordered or inverted</text>
+<rect x="224" y="127" width="457.28643216080405" height="24" fill="#186960"/>
+<text x="691.286432160804" y="146" font-size="16" font-weight="700">5.86</text>
+<text x="32" y="182" font-size="16" font-weight="400">Forward, same order</text>
+<rect x="224" y="163" width="171.49481249637745" height="24" fill="#71869c"/>
+<text x="405.49481249637745" y="182" font-size="16" font-weight="700">2.20</text>
+<text x="755" y="164" font-size="21" font-weight="700">2.67×</text>
+<text x="32" y="248" font-size="18" font-weight="700">Excluding sites with an alternative germline match of 19+ bases</text>
+<text x="32" y="282" font-size="16" font-weight="400">Reordered or inverted</text>
+<rect x="224" y="263" width="169.84924623115577" height="24" fill="#186960"/>
+<text x="403.8492462311558" y="282" font-size="16" font-weight="700">2.18</text>
+<text x="32" y="318" font-size="16" font-weight="400">Forward, same order</text>
+<rect x="224" y="299" width="159.74033501420044" height="24" fill="#71869c"/>
+<text x="393.74033501420047" y="318" font-size="16" font-weight="700">2.05</text>
+<text x="755" y="300" font-size="21" font-weight="700">1.06×</text>
+<text x="32" y="380" font-size="15" font-weight="400">1,194 complex joins and 51,759 forward joins. An alternative match is a possible DNA source.</text>
+</g></svg>
