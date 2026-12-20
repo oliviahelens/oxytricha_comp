@@ -15,10 +15,11 @@ for k in c:
             index[word].append((k,x,s,spans,int(mask[x:x+101].sum())))
 pairs=set()
 for t,hour in enumerate([0,6,12,18,36,60],1):
-    with open(f'm{t}.txt') as f:
+    with open('limited3.txt' if t==3 else f'm{t}.txt') as f:
         for label in ('','v'):
             with open(f'{label}{t}.txt') as r1:
-                for line in r1:
+                for j,line in enumerate(r1):
+                    if t==3 and (label or j>=25000):break
                     r2=next(f).strip()
                     assert len(r2)==101
                     left=index.get(line.strip(),[])
