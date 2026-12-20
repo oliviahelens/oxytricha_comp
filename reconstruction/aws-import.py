@@ -10,7 +10,7 @@ s3=boto3.client('s3',region_name='us-east-1')
 bucket=os.environ['BUCKET']
 rows=list(csv.DictReader(open('datasets.tsv'),delimiter='\\t'))
 assert len(rows)==21 and sum(int(x['bytes']) for x in rows)==52157851793
-for row in sorted(rows,key=lambda x:int(x['bytes'])):
+def retrieve(row):
     p=Path(row['filename'])
     key='reads/'+p.name
     if not s3.list_objects_v2(Bucket=bucket,Prefix=key,MaxKeys=1).get('Contents'):
@@ -23,6 +23,9 @@ for row in sorted(rows,key=lambda x:int(x['bytes'])):
     if h.hexdigest()!=row['md5'] or obj['ContentLength']!=int(row['bytes']):
         raise ValueError('Stored object differs from ENA: '+key)
     print('Verified',key,flush=True)
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(max_workers=3) as executor:
+    list(executor.map(retrieve,sorted(rows,key=lambda x:int(x['bytes']))))
 s3.put_object(Bucket=bucket,Key='verified.tsv',Body=Path('datasets.tsv').read_bytes())
 """
 def plan(account,suffix):
